@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 状态文件保留在仓库里（连续天数需要持久化），但忽略临时备份
+state/*.tmp
+state/*.bak
+
+# 本地环境配置，不应提交
+.env
+local_config.json
