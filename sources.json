@@ -1,0 +1,103 @@
+{
+  "_说明": "订阅源清单。改这个文件就能调整口味，不用改代码。前期口味多样化：主题轮换 + 关键词只加权不过滤。",
+  "rsshub_base": "https://rsshub.app",
+
+  "diversity": {
+    "_说明": "前期不固定阅读方向，按主题轮换出题，保证每天接触的面不一样",
+    "enabled": true,
+    "rotation": ["商业经营", "行业观察", "思维认知", "商业经营", "行业观察", "生活方式"],
+    "articles_per_day": 3,
+    "max_per_topic": 2,
+    "focus_quota": 1,
+    "note": "rotation 按天循环；focus_quota = 今日主主题最多占几席，其余席位给别的主题，保证每天接触的面不一样"
+  },
+
+  "sources": [
+    {
+      "name": "虎嗅网",
+      "url": "https://www.huxiu.com/rss/0.xml",
+      "priority": 3,
+      "topic": "商业经营"
+    },
+    {
+      "name": "钛媒体",
+      "url": "https://www.tmtpost.com/feed",
+      "priority": 3,
+      "topic": "行业观察"
+    },
+    {
+      "name": "爱范儿",
+      "url": "https://www.ifanr.com/feed",
+      "priority": 2,
+      "topic": "生活方式"
+    },
+    {
+      "name": "阮一峰的网络日志",
+      "url": "https://www.ruanyifeng.com/blog/atom.xml",
+      "priority": 3,
+      "topic": "思维认知"
+    },
+    {
+      "name": "小众软件",
+      "url": "https://www.appinn.com/feed",
+      "priority": 1,
+      "topic": "生活方式"
+    },
+    {
+      "name": "Wait But Why",
+      "url": "https://waitbutwhy.com/feed/",
+      "priority": 3,
+      "topic": "思维认知"
+    },
+    {
+      "name": "Brain Pickings",
+      "url": "https://brainpickings.org/feed/",
+      "priority": 3,
+      "topic": "思维认知"
+    },
+    {
+      "name": "Solidot",
+      "url": "https://www.solidot.org/index.rss",
+      "priority": 2,
+      "topic": "行业观察"
+    },
+    {
+      "name": "36氪",
+      "url": "https://36kr.com/feed",
+      "priority": 2,
+      "topic": "商业经营",
+      "enabled": false,
+      "_note": "本地实测返回空条目，可能是代理问题；GitHub Actions 上可开启"
+    },
+    {
+      "name": "少数派",
+      "url": "https://sspai.com/feed",
+      "priority": 2,
+      "topic": "生活方式",
+      "enabled": false,
+      "_note": "同上"
+    },
+    {
+      "name": "RSSHub 路由（自建后可用）",
+      "url": "__RSSHUB__/wechat/wechat2rss/替换成你的公众号订阅id",
+      "priority": 4,
+      "topic": "行业观察",
+      "enabled": false,
+      "_note": "公众号正文抓取需要自建 RSSHub + wechat2rss 私有部署，见落地方案第 3 节"
+    }
+  ],
+
+  "filters": {
+    "min_cn_chars": 900,
+    "max_hours_old": 72,
+    "exclude_keywords": ["广告", "推广", "优惠券", "抽奖", "报名", "直播预告", "限时抢购"],
+    "boost_keywords": ["家电", "渠道", "供应链", "库存", "回款", "门店", "零售", "批发", "客户", "复盘", "经营", "定价", "消费", "品牌", "出海", "经销"],
+    "filter_mode": "boost_only",
+    "_filter_note": "boost_only = 关键词只用于加分排序，不做硬性剔除，保证前期口味多样化不会无稿可发"
+  },
+
+  "translation": {
+    "_说明": "英文源默认由 LLM 直接翻译成中文再输出（提示词已要求）。若想保留原文可关闭",
+    "translate_english": true
+  }
+}
